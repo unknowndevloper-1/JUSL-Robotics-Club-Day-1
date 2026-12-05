@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUSL Robotics Initiative — 4-Phase Roadmap &amp; Club Rules</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        // Configure Tailwind to use class-based dark mode (Black Theme)
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        noir: {
+                            bg: '#09090b',
+                            card: '#141418',
+                            border: '#27272a',
+                            text: '#f4f4f5',
+                        }
+                    }
+                }
+            }
+        };
+
+        // Immediately apply saved theme (defaults to bright/white on first visit)
+        (function initTheme() {
+            try {
+                const savedTheme = localStorage.getItem('jusl_robotics_theme');
+                if (savedTheme === 'black') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <style>
+        /* Smooth theme transitions */
+        body, header, section, div, button, a, footer {
+            transition-property: background-color, border-color, color;
+            transition-duration: 180ms;
+            transition-timing-function: ease-out;
+        }
+
+        /* Subtle blueprint grid for bright and black themes */
+        body {
+            background-image:
+                linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .dark body {
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        }
+
+        /* Toast notification animation */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-anim {
+            animation: slideUp 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#ffffff] dark:bg-[#09090b] text-[#0f172a] dark:text-[#f4f4f5] font-sans antialiased selection:bg-blue-600/20 selection:text-blue-700 dark:selection:bg-sky-400/20 dark:selection:text-sky-300 overflow-x-hidden">
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-md border-b border-slate-200 dark:border-[#27272a]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand Logo & Title -->
+                <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-blue-600/10 dark:bg-sky-400/15 border border-blue-600/25 dark:border-sky-400/30 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-blue-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-bold text-slate-900 dark:text-zinc-100 text-sm sm:text-base block tracking-tight">JUSL Robotics Initiative</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-blue-600 dark:text-sky-400 font-semibold">UG1 Pre-Club Roadmap</span>
+                    </div>
+                </a>
+
+                <!-- Center Smooth-Scroll Links (Desktop) -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-zinc-400">
+                    <a href="#roadmap" class="hover:text-blue-600 dark:hover:text-sky-400 transition-colors">4-Phase Roadmap</a>
+                    <a href="#rules" class="hover:text-blue-600 dark:hover:text-sky-400 transition-colors">Club Rules</a>
+                </nav>
+
+                <!-- Bright / Black Theme Toggle Button -->
+                <button id="theme-toggle-btn" onclick="toggleTheme()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#141418] dark:hover:bg-zinc-800 border border-slate-200 dark:border-[#27272a] text-xs sm:text-sm font-semibold text-slate-800 dark:text-zinc-200 cursor-pointer shrink-0" aria-label="Toggle Bright or Black Theme">
+                    <!-- Moon icon (shown in Bright mode to switch to Black) -->
+                    <svg id="icon-moon" class="w-4 h-4 text-blue-600 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                    <!-- Sun icon (shown in Black mode to switch to Bright) -->
+                    <svg id="icon-sun" class="w-4 h-4 text-sky-400 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <span id="theme-toggle-label">Black Theme</span>
+                </button>
+            </div>
+
+            <!-- Mobile Quick Jump Links -->
+            <div class="flex md:hidden items-center gap-4 pb-2.5 text-xs font-semibold text-slate-600 dark:text-zinc-400 border-t border-slate-100 dark:border-zinc-900 pt-2">
+                <a href="#roadmap" class="hover:text-blue-600 dark:hover:text-sky-400">4-Phase Roadmap</a>
+                <span class="text-slate-300 dark:text-zinc-700">•</span>
+                <a href="#rules" class="hover:text-blue-600 dark:hover:text-sky-400">Club Rules</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-16 pb-20">
+
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="pt-10 sm:pt-14">
+            <div class="rounded-3xl bg-[#f8fafc] dark:bg-[#141418] border border-[#e2e8f0] dark:border-[#27272a] p-6 sm:p-10 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600/10 dark:bg-sky-400/10 border border-blue-600/20 dark:border-sky-400/25 text-blue-700 dark:text-sky-300 text-xs font-mono font-semibold mb-5">
+                    <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-sky-400"></span>
+                    JUSL Campus • UG1 Cohort
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-zinc-50 tracking-tight leading-tight mb-4">
+                    JUSL Robotics Initiative
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-8">
+                    16-Week UG1 Robotics &amp; Mechanics Curriculum • 2 Sessions/Week (90-min Concept/CAD + 2-hr Weekend Build)
+                </p>
+
+                <!-- TWO GOOGLE FORM ACTION BUTTONS -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                    <a href="https://forms.gle/h9sZ1rLN6myUyoabA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-zinc-950 font-bold text-sm sm:text-base shadow-sm transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                        <span>Submit Intro Form</span>
+                        <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+
+                    <a href="https://forms.gle/ji6Gx1i9D5Py1KMb8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 dark:bg-[#09090b] dark:hover:bg-zinc-900 text-slate-900 dark:text-zinc-100 border-2 border-slate-300 dark:border-zinc-700 font-bold text-sm sm:text-base transition-all">
+                        <svg class="w-5 h-5 text-blue-600 dark:text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                        <span>Mark Attendance</span>
+                        <svg class="w-4 h-4 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 1: 4-PHASE ROADMAP ==================== -->
+        <section id="roadmap" class="scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-sky-400 font-semibold">Section 01</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-50 mt-1">4-Phase Roadmap (16 Weeks)</h2>
+                    <p class="text-sm text-slate-600 dark:text-zinc-400 mt-1">Explore what we will learn and build across each phase of the 16-week curriculum.</p>
+                </div>
+
+                <!-- View All Phases Toggle -->
+                <button id="toggle-all-btn" onclick="toggleAllPhasesView()" class="self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-[#27272a] bg-[#f8fafc] dark:bg-[#141418] text-slate-700 dark:text-zinc-300 hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer">
+                    Show All Phases
+                </button>
+            </div>
+
+            <!-- Interactive Phase Selector Tabs -->
+            <div id="phase-tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Active Phase(s) Container -->
+            <div id="phase-content-container" class="space-y-6">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: CLUB RULES ==================== -->
+        <section id="rules" class="scroll-mt-24">
+            <div class="mb-6">
+                <span class="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-sky-400 font-semibold">Section 02</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-50 mt-1">Club Rules</h2>
+                <p class="text-sm text-slate-600 dark:text-zinc-400 mt-1">Practical rules to keep the group alive, collaborative, and ready for official club recognition.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Rule 1: Fix the "Tukli" Habit Early -->
+                <div class="rounded-3xl bg-[#f8fafc] dark:bg-[#141418] border border-[#e2e8f0] dark:border-[#27272a] p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-blue-600/10 dark:bg-sky-400/15 text-blue-600 dark:text-sky-400 flex items-center justify-center font-mono font-bold text-lg mb-4">
+                            01
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mb-2">Fix the "Tukli" (Copy-Paste) Habit Early</h3>
+                        <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-5">
+                            Ban copy-pasting full sketches in Phases 1–2. Struggling with code at first is normal, so everyone draws a 4-box logic diagram before opening the IDE.
+                        </p>
+                    </div>
+
+                    <!-- Interactive 4-Box Logic Diagram -->
+                    <div class="rounded-2xl bg-white dark:bg-[#09090b] border border-slate-200 dark:border-[#27272a] p-3.5">
+                        <div class="flex items-center justify-between text-[10px] font-mono uppercase text-slate-500 dark:text-zinc-400 mb-2.5">
+                            <span>4-Box Logic Diagram</span>
+                            <span class="text-blue-600 dark:text-sky-400 font-semibold">Tap any box</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                            <button onclick="selectFlowStep(0)" class="flow-btn px-2 py-2 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer text-center">1. Input</button>
+                            <button onclick="selectFlowStep(1)" class="flow-btn px-2 py-2 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer text-center">2. Condition</button>
+                            <button onclick="selectFlowStep(2)" class="flow-btn px-2 py-2 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer text-center">3. Decision</button>
+                            <button onclick="selectFlowStep(3)" class="flow-btn px-2 py-2 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer text-center">4. Output</button>
+                        </div>
+                        <div id="flow-example-box" class="mt-3 p-2.5 rounded-xl bg-blue-50 dark:bg-sky-500/10 border border-blue-200 dark:border-sky-500/20 text-xs font-mono text-blue-800 dark:text-sky-300 leading-snug">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rule 2: Pool Existing Gear First -->
+                <div class="rounded-3xl bg-[#f8fafc] dark:bg-[#141418] border border-[#e2e8f0] dark:border-[#27272a] p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-blue-600/10 dark:bg-sky-400/15 text-blue-600 dark:text-sky-400 flex items-center justify-center font-mono font-bold text-lg mb-4">
+                            02
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mb-2">Pool Existing Gear First</h3>
+                        <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-5">
+                            Share existing starter kits, breadboards, OLED screens, ultrasonic/IR sensors, soldering irons, ESP32s, IMUs, servos, and radio modules across the group to run all of Phase 1 at near-zero cost.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-[#09090b] border border-slate-200 dark:border-[#27272a] p-3.5 text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        <span class="font-semibold text-slate-900 dark:text-zinc-100 block mb-1">Smart Phase 2 Buying:</span>
+                        For bulk Phase 2 parts (M3 nuts/bolts, BO motors, L298Ns, acrylic sheets), do one shared group run to <strong class="text-slate-900 dark:text-zinc-100">Chandni Market</strong> instead of ordering overpriced single parts online.
+                    </div>
+                </div>
+
+                <!-- Rule 3: Document Everything From Day 1 -->
+                <div class="rounded-3xl bg-[#f8fafc] dark:bg-[#141418] border border-[#e2e8f0] dark:border-[#27272a] p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-blue-600/10 dark:bg-sky-400/15 text-blue-600 dark:text-sky-400 flex items-center justify-center font-mono font-bold text-lg mb-4">
+                            03
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mb-2">Document Everything From Day 1</h3>
+                        <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-5">
+                            Record short clips of failed prototypes, CAD screenshots, and test runs from every session.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-[#09090b] border border-slate-200 dark:border-[#27272a] p-3.5 text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        <span class="font-semibold text-slate-900 dark:text-zinc-100 block mb-1">Official Club Pitch:</span>
+                        Four months from now, that folder of real builds becomes the strongest pitch deck to present to <strong class="text-slate-900 dark:text-zinc-100">JUSL authorities</strong> for official club recognition and funding.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== SIMPLE FOOTER ==================== -->
+    <footer class="border-t border-slate-200 dark:border-[#27272a] bg-[#f8fafc] dark:bg-[#141418] py-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div class="text-center sm:text-left">
+                <div class="font-bold text-slate-900 dark:text-zinc-100 text-base">JUSL Robotics Initiative</div>
+                <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">16-Week UG1 Robotics &amp; Mechanics Curriculum</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="https://forms.gle/h9sZ1rLN6myUyoabA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-zinc-950 font-semibold text-xs sm:text-sm transition-colors">
+                    Submit Intro Form
+                </a>
+                <a href="https://forms.gle/ji6Gx1i9D5Py1KMb8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 dark:bg-[#09090b] dark:hover:bg-zinc-900 text-slate-800 dark:text-zinc-200 border border-slate-300 dark:border-zinc-700 font-semibold text-xs sm:text-sm transition-colors">
+                    Mark Attendance
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== NON-INTRUSIVE TOAST ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[90%]">
+        <div class="toast-anim flex items-center justify-between gap-3 bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-950 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium">
+            <span id="toast-msg"></span>
+            <button onclick="hideToast()" class="opacity-70 hover:opacity-100 cursor-pointer shrink-0" aria-label="Close">✕</button>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION SCRIPT ==================== -->
+    <script>
+        // =========================================================================
+        // 1. BRIGHT (WHITE) / BLACK THEME TOGGLE (DEFAULT: BRIGHT)
+        // =========================================================================
+        function updateThemeToggleUI() {
+            const isBlack = document.documentElement.classList.contains('dark');
+            const label = document.getElementById('theme-toggle-label');
+            label.textContent = isBlack ? 'Bright Theme' : 'Black Theme';
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isBlack = html.classList.toggle('dark');
+            try {
+                localStorage.setItem('jusl_robotics_theme', isBlack ? 'black' : 'bright');
+            } catch (e) {}
+            updateThemeToggleUI();
+        }
+
+        // =========================================================================
+        // 2. 4-PHASE ROADMAP DATA (100% NAME-FREE)
+        // =========================================================================
+        const phases = [
+            {
+                id: 1,
+                shortTitle: "Phase 1",
+                weeks: "Weeks 1–3",
+                title: "Mechanical Foundations & Zero-Fear Basics",
+                goal: "Everyone learns how robots physically move, while beginners conquer breadboards and basic Arduino logic without copy-pasting.",
+                mechanics: [
+                    "Anatomy of a robot: Chassis, drivetrain, actuators, power, and controller.",
+                    "Torque vs. RPM: Why a high-RPM BO motor stalls on a ramp, and how gear ratios trade speed for pushing force (T_out = T_in × Gear Ratio).",
+                    "Center of gravity (CoG), friction, wheel diameter vs. linear speed, and differential drive steering (skid steer vs. 2WD + caster)."
+                ],
+                electronics: [
+                    "Beginners Track: Unbox starter kits and write flowcharts on paper before touching code—master variables, if/else, loops, and reading a button or ultrasonic sensor from scratch.",
+                    "Experienced Track: Power budgeting, motor stall current calculations, and proper soldering/wiring harnesses (moving off loose breadboards)."
+                ],
+                milestoneTitle: "The Push-Test Bot",
+                milestoneDesc: "Mixed teams build barebones 2WD chassis out of foamboard/sunboard or kit plates, test different wheel sizes and weight placements on an inclined ramp, and log actual speed vs. load."
+            },
+            {
+                id: 2,
+                shortTitle: "Phase 2",
+                weeks: "Weeks 4–7",
+                title: "CAD, Power Transmission & Actuation",
+                goal: "Transition from buying pre-cut kits to designing mechanical parts and controlling real actuators cleanly.",
+                mechanics: [
+                    "Browser CAD with Onshape: Free for students, runs on any laptop without heavy graphics cards, and supports real-time multiplayer editing. Learn sketching, extruding, tolerances (hole clearances for M3 screws and motor shafts), and basic assemblies.",
+                    "Mechanisms 101: Spur gears, rack-and-pinion, 4-bar linkages, couplers, bearings vs. bushings, and how to mount servos without stripping plastic gears.",
+                    "Structural rigidity: Triangulation, mounting heavy batteries low and centered, and cable management."
+                ],
+                electronics: [
+                    "H-Bridges and motor drivers (L298N vs. TB6612FNG/BTS7960), PWM speed control, and Li-ion/LiPo battery safety (buck converters and common ground rules—crucial so nobody fries a microcontroller).",
+                    "Wireless manual control using ESP32 Wi-Fi/Bluetooth or nRF24L01 modules."
+                ],
+                milestoneTitle: "Custom RC Bot with an Active Mechanism",
+                milestoneDesc: "Each team CADs and fabricates a custom chassis (laser-cut acrylic, sunboard, or 3D-printed brackets) with a working 1-DOF servo scoop, gripper, or lifter."
+            },
+            {
+                id: 3,
+                shortTitle: "Phase 3",
+                weeks: "Weeks 8–11",
+                title: "Sensing, Mounting Geometry & Closed-Loop Control",
+                goal: "Connect physical mechanics to sensor feedback so the robot corrects its own mistakes.",
+                mechanics: [
+                    "Sensor Placement Mechanics: Why putting an IR sensor array 2 cm further ahead of the wheel axle changes turning stability; isolating IMUs from motor vibration; mounting ultrasonic sensors to avoid ground reflections.",
+                    "Wheel encoders and odometry — translating shaft rotations into real-world distance (d = π × D × revolutions).",
+                    "Intro to mechanical backlash and wheel slip (why open-loop 'drive for 2 seconds' fails every time)."
+                ],
+                electronics: [
+                    "Non-blocking code (millis() instead of delay()) — the turning point where beginners become real firmware writers.",
+                    "Intuitive PID Control: Learn Proportional, Integral, and Derivative visually on a track—start with P-only wobble, add D to damp oscillation, then tune on live hardware."
+                ],
+                milestoneTitle: "PID Line Follower or Maze Solver",
+                milestoneDesc: "Build a clean, competition-grade autonomous bot that also serves as direct prep for inter-college techfests."
+            },
+            {
+                id: 4,
+                shortTitle: "Phase 4",
+                weeks: "Weeks 12–16",
+                title: "Multi-DOF Systems & The Club Showcase",
+                goal: "Integrate mechanical design, power electronics, and software into flagship projects to demo to JUSL faculty and students to officially launch the club.",
+                mechanics: [
+                    "Intro to Kinematics: Forward and inverse kinematics basics for a 2-DOF/3-DOF robotic arm (calculating joint angles to reach an (x, y) point) OR suspension/drivetrain mechanics (rocker-bogie, omni-wheels, mecanum drive).",
+                    "Design for Manufacturing (DFM): Stress points, fastener selection, and modularity for quick repairs during live demos."
+                ],
+                electronics: [
+                    "State machines for multi-step autonomous tasks, telemetry dashboards on OLEDs/web interfaces, and clean perfboard/PCB layouts (mini-workshop on KiCad)."
+                ],
+                milestoneTitle: "Flagship Showcase Builds",
+                milestoneDesc: "Track A — All-Terrain Rover + Gripper Arm: Combines rocker-bogie or 4WD suspension mechanics with a 2-DOF servo arm controlled via ESP32/nRF24. Track B — Autonomous Pick-and-Place or Fast Robosoccer Bot: High-torque drivetrain, sturdy metal/acrylic bumper mechanics, and autonomous/wireless modes."
+            }
+        ];
+
+        let activePhaseId = 1;
+        let showAllPhases = false;
+
+        function selectPhase(id) {
+            activePhaseId = id;
+            showAllPhases = false;
+            document.getElementById('toggle-all-btn').textContent = 'Show All Phases';
+            renderPhaseTabs();
+            renderPhaseContent();
+        }
+
+        function toggleAllPhasesView() {
+            showAllPhases = !showAllPhases;
+            document.getElementById('toggle-all-btn').textContent = showAllPhases ? 'Show Single Phase' : 'Show All Phases';
+            renderPhaseTabs();
+            renderPhaseContent();
+        }
+
+        function renderPhaseTabs() {
+            const container = document.getElementById('phase-tabs');
+            container.innerHTML = phases.map(p => {
+                const isSelected = !showAllPhases && p.id === activePhaseId;
+
+                return `
+                    <button onclick="selectPhase(${p.id})" class="text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                        isSelected
+                            ? 'bg-blue-600/10 dark:bg-sky-400/15 border-blue-600 dark:border-sky-400 shadow-sm'
+                            : 'bg-[#f8fafc] dark:bg-[#141418] border-[#e2e8f0] dark:border-[#27272a] hover:border-slate-400 dark:hover:border-zinc-600'
+                    }">
+                        <div class="font-mono text-xs font-bold mb-1 ${isSelected ? 'text-blue-700 dark:text-sky-300' : 'text-slate-500 dark:text-zinc-400'}">
+                            ${p.shortTitle} • ${p.weeks}
+                        </div>
+                        <div class="font-semibold text-xs sm:text-sm text-slate-900 dark:text-zinc-100 line-clamp-2 leading-snug">
+                            ${p.title}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function buildPhaseCardHTML(phase) {
+            const renderItems = (items, dotClass) => items.map(text => `
+                <li class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-[#09090b] border border-slate-200 dark:border-[#27272a]">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full ${dotClass} shrink-0"></span>
+                    <span class="text-sm leading-relaxed text-slate-700 dark:text-zinc-200">${text}</span>
+                </li>
+            `).join('');
+
+            return `
+                <div class="rounded-3xl bg-[#f8fafc] dark:bg-[#141418] border border-[#e2e8f0] dark:border-[#27272a] p-6 sm:p-8 shadow-sm">
+                    <div class="border-b border-slate-200 dark:border-[#27272a] pb-5 mb-6">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-blue-600 dark:text-sky-400 mb-1.5">
+                            <span>${phase.shortTitle.toUpperCase()}</span>
+                            <span>•</span>
+                            <span>${phase.weeks}</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-zinc-50">${phase.title}</h3>
+                        <p class="text-sm text-slate-600 dark:text-zinc-400 mt-1.5">
+                            <strong class="text-slate-900 dark:text-zinc-200">Goal:</strong> ${phase.goal}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <!-- Robotics Mechanics Column -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-sky-400"></span>
+                                <h4 class="font-mono font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-zinc-200">Robotics Mechanics (Everyone)</h4>
+                            </div>
+                            <ul class="space-y-2.5">
+                                ${renderItems(phase.mechanics, 'bg-blue-600 dark:bg-sky-400')}
+                            </ul>
+                        </div>
+
+                        <!-- Electronics & Code Track Column -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 dark:bg-cyan-400"></span>
+                                <h4 class="font-mono font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-zinc-200">Electronics &amp; Code Track</h4>
+                            </div>
+                            <ul class="space-y-2.5">
+                                ${renderItems(phase.electronics, 'bg-indigo-500 dark:bg-cyan-400')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Phase Milestone Card -->
+                    <div class="rounded-2xl bg-blue-600/5 dark:bg-sky-400/10 border border-blue-600/20 dark:border-sky-400/25 p-5">
+                        <div class="text-xs font-mono uppercase tracking-wider font-bold text-blue-700 dark:text-sky-300 mb-1">
+                            ${phase.shortTitle} Milestone
+                        </div>
+                        <div class="font-bold text-slate-900 dark:text-zinc-50 text-base mb-1">
+                            ${phase.milestoneTitle}
+                        </div>
+                        <p class="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+                            ${phase.milestoneDesc}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPhaseContent() {
+            const container = document.getElementById('phase-content-container');
+            const listToRender = showAllPhases ? phases : [phases.find(p => p.id === activePhaseId)];
+            container.innerHTML = listToRender.map(buildPhaseCardHTML).join('');
+        }
+
+        // =========================================================================
+        // 3. INTERACTIVE 4-BOX LOGIC DIAGRAM (RULE 1)
+        // =========================================================================
+        const flowExamples = [
+            "1. Input → Ultrasonic sensor reads distance = 12 cm",
+            "2. Condition → Is distance < 15 cm? (Obstacle detected!)",
+            "3. Decision → Stop moving forward & turn right",
+            "4. Output → Set Motor Pins LOW/HIGH for 300 ms"
+        ];
+
+        function selectFlowStep(idx) {
+            const buttons = document.querySelectorAll('.flow-btn');
+            buttons.forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = 'flow-btn px-2 py-2 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer text-center bg-blue-600 dark:bg-sky-500 text-white dark:text-zinc-950 border-blue-600 dark:border-sky-500';
+                } else {
+                    btn.className = 'flow-btn px-2 py-2 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer text-center bg-[#f8fafc] dark:bg-[#141418] text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-[#27272a] hover:border-blue-400 dark:hover:border-sky-400';
+                }
+            });
+            document.getElementById('flow-example-box').textContent = flowExamples[idx];
+        }
+
+        // =========================================================================
+        // 4. TOAST NOTIFICATION HELPER
+        // =========================================================================
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 3500);
+        }
+        function hideToast() {
+            document.getElementById('toast').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // INITIALIZE PAGE
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateThemeToggleUI();
+            renderPhaseTabs();
+            renderPhaseContent();
+            selectFlowStep(0);
+        });
+    </script>
+</body>
+</html>
